@@ -4,46 +4,20 @@ Personal website for ALP ALKIM.
 
 ## Site Structure
 
-- **Homepage Portfolio**: `/index.html`
-  - Modern responsive portfolio layout
-  - Animated sections (with `prefers-reduced-motion` support)
-  - Featured games section rendered from JSON data
-- **Games Data Source**: `/data/games.json`
-  - Manage game cards from a single file
-- **Privacy Policy**:
-  - `/scoreblastprivacypolicy.html`
-  - `/privacy-policy/word-reveal.html`
-  - `/privacy-policy/puzzle-hero-buddies.html`
+- **Homepage portfolio**: `/index.html` (single static file, no build step)
+  - Hero, independent releases, studio work, experience, strengths, a playable mini puzzle and contact
+  - Game icons and screenshots live in `/assets/games/`
+  - To add a game, copy one of the `<article class="card">` blocks in `index.html`
+- **Resume**: `/assets/alp-alkim-resume.pdf`
+- **Privacy policies**: `/box-rain-privacy-policy.html`, `/hive-fill-privacy-policy.html`, `/privacy-policy/*.html`, `/scoreblastprivacypolicy.html`, `/privacy-policy.html`
 
 ## Local Development
-
-No build step is required (vanilla HTML/CSS/JS).
-
-Run a local server from the repository root:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open: `http://localhost:8080`
-
-> Note: A local server is recommended because homepage game cards are loaded via `fetch('/data/games.json')`.
-
-## Updating Game List
-
-Edit `/data/games.json` and update each game object:
-
-- `title`: Game name
-- `description`: Short summary
-- `tech`: Array of engine/technology tags
-- `image`: Image URL (absolute `https://...` or site-relative `/...`), leave empty for placeholder
-- `links`:
-  - `play`: Play/Download link
-  - `github`: Repository link
-  - `itch`: itch.io page
-  - `steam`: Steam page
-
-Use empty values (`""`) for unavailable links.
+Then open `http://localhost:8080`.
 
 ## Deployment
 

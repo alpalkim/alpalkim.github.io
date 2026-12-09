@@ -1,1223 +1,508 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ALP ALKIM | Unity Game Developer</title>
-    <meta name="description" content="Unity game developer building puzzle and mobile gameplay with clear UX, reliable systems, and production-ready execution." />
-    <meta name="theme-color" content="#f4f7ff" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="ALP ALKIM | Unity Game Developer" />
-    <meta property="og:description" content="Selected mobile game work, project notes, and contact details for ALP ALKIM." />
-    <meta property="og:url" content="https://alpalkim.github.io/" />
-    <meta property="og:site_name" content="ALP ALKIM" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ALP ALKIM | Unity Game Developer" />
-    <meta name="twitter:description" content="Selected mobile game work, project notes, and contact details for ALP ALKIM." />
-
-    <style>
-        :root {
-            --bg: #f4f7ff;
-            --bg-soft: #edf3ff;
-            --surface: rgba(255, 255, 255, 0.88);
-            --surface-strong: #ffffff;
-            --surface-muted: #f2f6ff;
-            --text: #162033;
-            --muted: #55627d;
-            --accent: #5c6cff;
-            --accent-2: #1eb7a5;
-            --accent-3: #ff9a61;
-            --border: rgba(22, 32, 51, 0.12);
-            --shadow: 0 22px 60px rgba(77, 102, 160, 0.16);
-            --radius: 24px;
-            --container: 1120px;
-        }
-
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            margin: 0;
-            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: var(--text);
-            line-height: 1.65;
-            background:
-                radial-gradient(circle at 0% 0%, rgba(92, 108, 255, 0.18), transparent 30%),
-                radial-gradient(circle at 100% 12%, rgba(30, 183, 165, 0.16), transparent 24%),
-                radial-gradient(circle at 50% 100%, rgba(255, 154, 97, 0.12), transparent 24%),
-                linear-gradient(180deg, #f8faff 0%, #eef4ff 100%);
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background-image: linear-gradient(rgba(92, 108, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(92, 108, 255, 0.05) 1px, transparent 1px);
-            background-size: 26px 26px;
-            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 72%);
-        }
-
-        img { max-width: 100%; display: block; }
-        a { color: inherit; }
-
-        .container {
-            width: min(100% - 32px, var(--container));
-            margin: 0 auto;
-        }
-
-        .skip-link {
-            position: absolute;
-            left: -999px;
-            top: 16px;
-            padding: 10px 14px;
-            border-radius: 12px;
-            background: var(--surface-strong);
-            border: 1px solid var(--border);
-            z-index: 999;
-        }
-
-        .skip-link:focus { left: 16px; }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            backdrop-filter: blur(18px);
-            background: rgba(244, 247, 255, 0.8);
-            border-bottom: 1px solid rgba(22, 32, 51, 0.08);
-        }
-
-        .nav {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .brand {
-            text-decoration: none;
-            font-weight: 800;
-            letter-spacing: 0.14em;
-            font-size: 0.92rem;
-        }
-
-        .nav-toggle {
-            display: none;
-            align-items: center;
-            justify-content: center;
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            border: 1px solid var(--border);
-            background: rgba(92, 108, 255, 0.08);
-            color: var(--text);
-            cursor: pointer;
-        }
-
-        .nav-toggle span,
-        .nav-toggle span::before,
-        .nav-toggle span::after {
-            display: block;
-            width: 18px;
-            height: 2px;
-            border-radius: 999px;
-            background: currentColor;
-            position: relative;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-            margin: 0 auto;
-        }
-
-        .nav-toggle span::before,
-        .nav-toggle span::after {
-            content: "";
-            position: absolute;
-            left: 0;
-        }
-
-        .nav-toggle span::before { top: -6px; }
-        .nav-toggle span::after { top: 6px; }
-        .nav-toggle[aria-expanded="true"] span { background: transparent; }
-        .nav-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
-        .nav-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--muted);
-        }
-
-        .nav-links a,
-        .button,
-        .link-inline {
-            border-radius: 999px;
-            text-decoration: none;
-            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .nav-links a {
-            padding: 10px 14px;
-        }
-
-        .nav-links a:hover,
-        .nav-links a:focus-visible,
-        .button:hover,
-        .button:focus-visible,
-        .link-inline:hover,
-        .link-inline:focus-visible,
-        .ttt-cell:hover,
-        .ttt-cell:focus-visible {
-            outline: none;
-            transform: translateY(-1px);
-        }
-
-        main { padding-bottom: 72px; }
-        section { padding-top: 84px; }
-
-        .hero {
-            padding-top: 34px;
-            animation: fade-up 0.8s ease both;
-        }
-
-        .hero-shell,
-        .project-highlight,
-        .panel,
-        .section-card,
-        .article-card,
-        .contact-card,
-        .play-lab,
-        .featured-card {
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: var(--surface);
-            box-shadow: var(--shadow);
-            backdrop-filter: blur(16px);
-        }
-
-        .hero-shell {
-            position: relative;
-            overflow: hidden;
-            padding: 34px;
-            background:
-                radial-gradient(circle at top left, rgba(92, 108, 255, 0.18), transparent 34%),
-                radial-gradient(circle at bottom right, rgba(30, 183, 165, 0.18), transparent 30%),
-                linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(242, 246, 255, 0.92));
-        }
-
-        .hero-shell::after {
-            content: "";
-            position: absolute;
-            inset: auto -40px -40px auto;
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            background: rgba(255, 154, 97, 0.22);
-            filter: blur(30px);
-            pointer-events: none;
-        }
-
-        .hero-layout,
-        .project-columns,
-        .play-layout,
-        .contact-grid,
-        .article-grid,
-        .detail-grid {
-            display: grid;
-            gap: 20px;
-        }
-
-        .hero-layout {
-            position: relative;
-            z-index: 1;
-            grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-            align-items: center;
-        }
-
-        .eyebrow,
-        .status-pill,
-        .tag,
-        .score-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            width: fit-content;
-            padding: 8px 13px;
-            border-radius: 999px;
-            border: 1px solid rgba(92, 108, 255, 0.16);
-            background: rgba(92, 108, 255, 0.08);
-            color: #334064;
-            font-size: 0.84rem;
-        }
-
-        .hero h1 {
-            margin: 18px 0 0;
-            font-size: clamp(2.5rem, 6vw, 4.8rem);
-            line-height: 0.98;
-            max-width: 11ch;
-        }
-
-        .hero-copy,
-        .section-lead,
-        .card p,
-        .panel p,
-        .article-card p,
-        .section-card p,
-        .contact-card p,
-        .ttt-status,
-        .detail-list,
-        .meta-list {
-            color: var(--muted);
-        }
-
-        .hero-copy {
-            margin: 18px 0 0;
-            max-width: 58ch;
-            font-size: 1.05rem;
-        }
-
-        .hero-actions,
-        .button-row,
-        .hero-points,
-        .hero-meta,
-        .scoreboard {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .hero-actions,
-        .hero-points,
-        .hero-meta { margin-top: 24px; }
-
-        .hero-points {
-            list-style: none;
-            padding: 0;
-            margin-bottom: 0;
-        }
-
-        .hero-points li {
-            padding: 10px 14px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.58);
-            border: 1px solid rgba(22, 32, 51, 0.08);
-            color: var(--muted);
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 46px;
-            padding: 11px 18px;
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.66);
-        }
-
-        .button.primary {
-            border: none;
-            color: white;
-            background: linear-gradient(135deg, var(--accent), #7a7cff);
-            box-shadow: 0 14px 28px rgba(92, 108, 255, 0.22);
-        }
-
-        .button.secondary {
-            background: rgba(255, 255, 255, 0.7);
-        }
-
-        .hero-media {
-            position: relative;
-            padding: 18px;
-            border-radius: 28px;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(239, 245, 255, 0.9));
-            border: 1px solid rgba(22, 32, 51, 0.08);
-        }
-
-        .hero-media::before {
-            content: "";
-            position: absolute;
-            inset: 14px auto auto 16px;
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: rgba(30, 183, 165, 0.14);
-            filter: blur(26px);
-            pointer-events: none;
-        }
-
-        .media-topline,
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            gap: 18px;
-            align-items: end;
-        }
-
-        .media-topline {
-            margin-bottom: 16px;
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        .preview-shell {
-            position: relative;
-            overflow: hidden;
-            border-radius: 22px;
-            background: linear-gradient(145deg, #fefeff, #eaf1ff);
-            border: 1px solid rgba(22, 32, 51, 0.08);
-            padding: 18px;
-        }
-
-        .preview-shell img {
-            width: 100%;
-            border-radius: 18px;
-            border: 1px solid rgba(22, 32, 51, 0.08);
-            background: #f3f7ff;
-        }
-
-        .hero-meta { margin-top: 16px; }
-
-        .hero-note {
-            margin: 16px 0 0;
-            padding: 14px 16px;
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(22, 32, 51, 0.08);
-            color: var(--muted);
-        }
-
-        .section-title {
-            margin: 0;
-            font-size: clamp(1.9rem, 4vw, 2.7rem);
-        }
-
-        .section-lead {
-            margin: 10px 0 0;
-            max-width: 62ch;
-        }
-
-        #games-grid,
-        .article-grid,
-        .detail-grid {
-            display: grid;
-            gap: 18px;
-        }
-
-        .card {
-            display: grid;
-            grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
-            overflow: hidden;
-        }
-
-        .game-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            background: linear-gradient(145deg, #edf3ff, #dfe8ff);
-        }
-
-        .card-body,
-        .project-highlight,
-        .section-card,
-        .article-card,
-        .contact-card,
-        .play-lab,
-        .panel {
-            padding: 24px;
-        }
-
-        .card-body {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 14px;
-        }
-
-        .card h3,
-        .project-title,
-        .section-card h3,
-        .article-card h3,
-        .contact-card h3,
-        .play-lab h3 {
-            margin: 0;
-            font-size: 1.32rem;
-        }
-
-        .tags,
-        .detail-list,
-        .meta-list {
-            margin: 0;
-        }
-
-        .tags,
-        .game-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            background: rgba(30, 183, 165, 0.08);
-            border-color: rgba(30, 183, 165, 0.22);
-            color: #1f5d57;
-        }
-
-        .project-highlight {
-            gap: 24px;
-        }
-
-        .project-title { font-size: 1.8rem; margin-top: 10px; }
-        .project-subtitle { margin: 10px 0 0; color: var(--muted); max-width: 64ch; }
-
-        .project-columns,
-        .play-layout {
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-            align-items: stretch;
-        }
-
-        .showcase-screen {
-            margin-top: 18px;
-            overflow: hidden;
-            border-radius: 20px;
-            border: 1px solid rgba(22, 32, 51, 0.08);
-            background: linear-gradient(145deg, #fefeff, #edf3ff);
-        }
-
-        .showcase-screen img {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-        }
-
-        .detail-grid,
-        .article-grid,
-        .contact-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .detail-list,
-        .meta-list {
-            padding-left: 18px;
-        }
-
-        .detail-list li,
-        .meta-list li { margin-bottom: 10px; }
-
-        .label {
-            display: inline-block;
-            margin-bottom: 12px;
-            color: var(--accent-2);
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .link-inline {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .play-lab {
-            background:
-                radial-gradient(circle at top right, rgba(92, 108, 255, 0.14), transparent 32%),
-                linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(242, 246, 255, 0.92));
-        }
-
-        .scoreboard { margin-top: 18px; }
-
-        .score-pill {
-            background: rgba(255, 255, 255, 0.7);
-            border-color: rgba(22, 32, 51, 0.08);
-        }
-
-        .ttt-panel {
-            padding: 20px;
-            border-radius: 22px;
-            border: 1px solid rgba(22, 32, 51, 0.08);
-            background: rgba(255, 255, 255, 0.76);
-        }
-
-        .ttt-status {
-            margin: 0;
-            min-height: 28px;
-            font-weight: 600;
-        }
-
-        .ttt-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .ttt-cell {
-            aspect-ratio: 1;
-            border: 1px solid rgba(22, 32, 51, 0.1);
-            border-radius: 18px;
-            background: rgba(255, 255, 255, 0.9);
-            font: inherit;
-            font-size: clamp(1.7rem, 4vw, 2.4rem);
-            font-weight: 800;
-            color: var(--accent);
-            cursor: pointer;
-        }
-
-        .ttt-cell[disabled] {
-            cursor: default;
-            opacity: 1;
-        }
-
-        .ttt-cell[data-mark="O"] { color: var(--accent-2); }
-        .ttt-cell[data-mark="X"] { color: var(--accent-3); }
-
-        .ttt-actions { margin-top: 18px; }
-
-        .footer {
-            padding: 30px 0 42px;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 8px;
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @keyframes fade-up {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 960px) {
-            .hero-layout,
-            .card,
-            .project-columns,
-            .play-layout,
-            .detail-grid,
-            .article-grid,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section-header,
-            .media-topline {
-                flex-direction: column;
-                align-items: start;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .nav-toggle { display: inline-flex; }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: calc(100% + 10px);
-                left: 16px;
-                right: 16px;
-                flex-direction: column;
-                align-items: stretch;
-                padding: 16px;
-                border: 1px solid var(--border);
-                border-radius: 20px;
-                background: rgba(255, 255, 255, 0.95);
-                box-shadow: var(--shadow);
-            }
-
-            .nav-links.is-open { display: flex; }
-            .nav-links a { width: 100%; }
-            .hero-shell { padding: 24px 20px; }
-            .hero h1 { max-width: 13ch; }
-            section { padding-top: 72px; }
-        }
-
-        @media (max-width: 560px) {
-            .card-body,
-            .project-highlight,
-            .section-card,
-            .article-card,
-            .contact-card,
-            .play-lab,
-            .panel,
-            .ttt-panel { padding: 18px; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation: none !important;
-                transition: none !important;
-            }
-            .reveal { opacity: 1; transform: none; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alp Alkım | Unity Game Developer</title>
+  <meta name="description" content="Alp Alkım, Unity game developer building mobile puzzle games. Independent releases and studio work on iOS and Android." />
+  <meta property="og:title" content="Alp Alkım | Unity Game Developer" />
+  <meta property="og:description" content="Mobile puzzle games built in Unity: independent releases and studio work." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alpalkim.com/" />
+  <meta property="og:image" content="https://www.alpalkim.com/assets/games/box-rain-shot.jpg" />
+  <meta name="theme-color" content="#0d0f14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --bg-2: #131620;
+      --card: #171b26;
+      --line: #252a38;
+      --text: #eef0f5;
+      --muted: #9aa1b2;
+      --dim: #6b7285;
+      --accent: #ffb547;
+      --accent-2: #5dd6c3;
+      --radius: 18px;
+      --max: 1120px;
+      --display: "Space Grotesk", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: var(--body); font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 16px; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 8px; z-index: 10; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    /* Nav */
+    header.nav {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(13, 15, 20, 0.78); backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent; transition: border-color .2s;
+    }
+    header.nav.scrolled { border-color: var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .logo-mark { width: 26px; height: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+    .logo-mark i { border-radius: 4px; background: var(--accent); }
+    .logo-mark i:nth-child(2) { background: var(--accent-2); }
+    .logo-mark i:nth-child(3) { background: #3a4152; }
+    .logo-mark i:nth-child(4) { background: #f2706b; }
+    .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; font-size: 14px; color: var(--muted); }
+    .nav ul a:hover { color: var(--text); }
+    .nav .cta { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 999px; background: var(--text); color: var(--bg); }
+    @media (max-width: 760px) { .nav ul { display: none; } }
+
+    /* Hero */
+    .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px; opacity: .35;
+      mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 0%, transparent 75%);
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; background: var(--bg-2); }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(93, 214, 195, .18); }
+    h1 { font-family: var(--display); font-weight: 700; font-size: clamp(40px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.035em; margin: 22px 0 20px; }
+    h1 .hl { color: var(--accent); }
+    .lede { font-size: 18px; color: var(--muted); max-width: 540px; margin: 0 0 32px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 12px; border: 1px solid var(--line); transition: transform .15s, background .15s; }
+    .btn:hover { transform: translateY(-1px); background: var(--bg-2); }
+    .btn.primary { background: var(--accent); color: #1a1205; border-color: var(--accent); }
+    .btn.primary:hover { background: #ffc266; }
+    .stats { display: flex; gap: 36px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat span { font-size: 13px; color: var(--dim); }
+
+    .icon-wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; transform: rotate(-4deg); }
+    .icon-wall a { aspect-ratio: 1; border-radius: 26%; overflow: hidden; box-shadow: 0 20px 40px -18px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06); transition: transform .25s; }
+    .icon-wall a:hover { transform: translateY(-6px) scale(1.04); }
+    .icon-wall a:nth-child(3n+2) { margin-top: 28px; }
+    .icon-wall img { width: 100%; height: 100%; object-fit: cover; }
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .icon-wall { max-width: 380px; transform: rotate(-3deg); }
+      .stats { gap: 24px; flex-wrap: wrap; }
+    }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; flex-wrap: wrap; }
+    .kicker { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    h2 { font-family: var(--display); font-size: clamp(30px, 4vw, 42px); line-height: 1.1; letter-spacing: -0.025em; margin: 0; }
+    .sec-head p.sub { color: var(--muted); max-width: 440px; margin: 0; }
+
+    /* Featured */
+    .featured { display: grid; grid-template-columns: 1.3fr 1fr; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: var(--card); margin-bottom: 24px; }
+    .featured .media { background: #1d3550; display: flex; align-items: center; justify-content: center; min-height: 300px; }
+    .featured .media img { width: 100%; height: 100%; object-fit: cover; }
+    .featured .body { padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .app-row { display: flex; align-items: center; gap: 14px; }
+    .app-row img { width: 56px; height: 56px; border-radius: 14px; }
+    .app-row h3 { font-family: var(--display); font-size: 24px; margin: 0; letter-spacing: -0.02em; }
+    .app-row small { color: var(--dim); font-size: 13px; }
+    .featured p { color: var(--muted); margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .tags li { font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+    .store { margin-top: auto; display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent); }
+    .store:hover { text-decoration: underline; }
+    @media (max-width: 860px) { .featured { grid-template-columns: 1fr; } .featured .media { min-height: 200px; } }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: border-color .2s, transform .2s; }
+    .card:hover { border-color: #39405a; transform: translateY(-3px); }
+    .card .app-row img { width: 64px; height: 64px; border-radius: 16px; }
+    .card .app-row h3 { font-size: 19px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15px; }
+    .card .store { font-size: 13px; }
+
+    .studio-note { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 14px; margin: 56px 0 24px; }
+    .studio-note::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+    /* Experience */
+    .exp { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; }
+    @media (max-width: 860px) { .exp { grid-template-columns: 1fr; gap: 32px; } }
+    .timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 36px 28px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+    .timeline h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+    .timeline .role { color: var(--accent-2); font-size: 14px; font-weight: 500; margin: 2px 0 8px; }
+    .timeline p { color: var(--muted); margin: 0; font-size: 15px; }
+    .timeline a.inline { color: var(--text); border-bottom: 1px solid var(--line); }
+    .timeline a.inline:hover { border-color: var(--accent); }
+
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 580px) { .skills { grid-template-columns: 1fr; } }
+    .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .skill .n { font-family: var(--display); font-size: 13px; color: var(--dim); }
+    .skill h4 { font-family: var(--display); font-size: 17px; margin: 6px 0 6px; }
+    .skill p { color: var(--muted); font-size: 14px; margin: 0; }
+    .toolbelt { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toolbelt span.label { font-size: 13px; color: var(--dim); margin-right: 6px; }
+
+    /* Play */
+    .play { background: var(--bg-2); border-block: 1px solid var(--line); }
+    .play .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    @media (max-width: 860px) { .play .wrap { grid-template-columns: 1fr; } }
+    .play p { color: var(--muted); }
+    .play .how { font-size: 14px; color: var(--dim); }
+    kbd { font-family: var(--body); font-size: 12px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px; color: var(--text); background: var(--card); }
+    .board-box { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; max-width: 420px; width: 100%; justify-self: center; touch-action: none; user-select: none; }
+    .board-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 14px; color: var(--muted); }
+    .board-top b { color: var(--text); font-family: var(--display); }
+    .board { display: grid; gap: 6px; aspect-ratio: 1; }
+    .cell { border-radius: 8px; background: #2a3144; transition: background .18s, transform .18s; }
+    .cell.wall { background: repeating-linear-gradient(45deg, #0d0f14 0 6px, #1a1e2a 6px 12px); box-shadow: inset 0 0 0 1px #2a3144; }
+    .cell.filled { background: var(--accent); }
+    .cell.player { background: var(--accent-2); transform: scale(.86); border-radius: 50%; }
+    .board-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+    .board-actions button { font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: transparent; border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; cursor: pointer; }
+    .board-actions button:hover { background: var(--bg-2); }
+    .dpad { display: none; gap: 6px; }
+    .dpad button { width: 40px; padding: 8px 0; }
+    @media (hover: none) { .dpad { display: flex; } }
+    .msg { min-height: 1.6em; font-size: 14px; color: var(--accent-2); margin-top: 10px; text-align: center; }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact h2 { font-size: clamp(34px, 5vw, 56px); max-width: 760px; margin: 0 auto 20px; }
+    .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 32px; }
+    .contact .btns { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 40px; font-size: 13px; color: var(--dim); }
+    footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    footer details summary { cursor: pointer; color: var(--muted); }
+    footer details ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+    footer a:hover { color: var(--text); }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .card, .btn, .icon-wall a, .cell { transition: none; }
+    }
+  </style>
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <header>
-        <div class="container nav">
-            <a class="brand" href="#top">ALP ALKIM</a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">
-                <span></span>
-            </button>
-            <nav id="main-nav" class="nav-links" aria-label="Main navigation">
-                <a href="#projects">Projects</a>
-                <a href="#experience">Experience</a>
-                <a href="#play-lab">Play Lab</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </nav>
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Alp Alkım, home"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Alp Alkım</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#play">Play</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="cta" href="/assets/alp-alkim-resume.pdf">Resume</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Open to game development roles</span>
+          <h1>I build mobile <span class="hl">puzzle games</span> in Unity.</h1>
+          <p class="lede">Unity game developer focused on puzzle logic, solver-checked content and mobile UX. I ship my own games on the App Store and have built word and puzzle titles at Wixot.</p>
+          <div class="btns">
+            <a class="btn primary" href="#games">See my games</a>
+            <a class="btn" href="/assets/alp-alkim-resume.pdf">Download resume</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>9</b><span>shipped titles</span></div>
+            <div class="stat"><b>4</b><span>independent releases</span></div>
+            <div class="stat"><b>iOS · Android</b><span>Unity · C#</span></div>
+          </div>
         </div>
-    </header>
-
-    <main id="main-content" class="container">
-        <section class="hero" id="top" aria-labelledby="hero-title">
-            <div class="hero-shell">
-                <div class="hero-layout">
-                    <div>
-                        <span class="eyebrow">Unity developer focused on mobile puzzle games</span>
-                        <h1 id="hero-title">Clear gameplay, reliable systems, and thoughtful execution.</h1>
-                        <p class="hero-copy">
-                            I build puzzle experiences for mobile with an emphasis on readable interaction, consistent logic, and production-ready delivery.
-                            My work spans gameplay design, implementation, iteration, and release support.
-                        </p>
-                        <div class="hero-actions">
-                            <a class="button primary" href="#projects">View selected work</a>
-                            <a class="button secondary" href="#contact">Start a conversation</a>
-                        </div>
-                        <div class="hero-points" aria-label="Core strengths">
-                            <span class="status-pill">Puzzle generation and validation</span>
-                            <span class="status-pill">Mobile-first UX refinement</span>
-                            <span class="status-pill">Release-minded Unity production</span>
-                        </div>
-                    </div>
-                    <aside class="hero-media" aria-label="Featured app summary">
-                        <div class="media-topline">
-                            <span>Featured release</span>
-                            <span>Colorful Words: Reveal Puzzle</span>
-                        </div>
-                        <div class="preview-shell">
-                            <img src="/assets/colorful-words-cover.svg" data-featured-art alt="Colorful Words: Reveal Puzzle artwork" loading="lazy" />
-                        </div>
-                        <div class="hero-meta" aria-label="Project highlights">
-                            <span class="status-pill">iOS</span>
-                            <span class="status-pill">Word puzzle</span>
-                            <span class="status-pill">Daily challenge loop</span>
-                        </div>
-                        <p class="hero-note">
-                            A concise portfolio version of the project: the live release, the main contribution areas, and the production habits behind the work.
-                        </p>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <section id="games" class="reveal" aria-labelledby="games-title">
-            <div class="section-header">
-                <div>
-                    <h2 id="games-title" class="section-title">Featured Release</h2>
-                    <p class="section-lead">One focused project card keeps the homepage simple while still showing a shipped title.</p>
-                </div>
-            </div>
-            <div id="games-grid" aria-live="polite"></div>
-        </section>
-
-        <section id="projects" class="reveal" aria-labelledby="projects-title">
-            <div class="section-header">
-                <div>
-                    <h2 id="projects-title" class="section-title">Project Notes</h2>
-                    <p class="section-lead">A short breakdown of the work, not a long list of buzzwords.</p>
-                </div>
-            </div>
-            <article class="project-highlight">
-                <div>
-                    <span class="label">Colorful Words: Reveal Puzzle</span>
-                    <h3 class="project-title">Puzzle design supported by practical production work.</h3>
-                    <p class="project-subtitle">
-                        I contributed to the project from the perspective of both player clarity and delivery discipline: keeping the board readable,
-                        validating content, and making sure repeat sessions stayed smooth on mobile.
-                    </p>
-                </div>
-                <div class="project-columns">
-                    <div class="section-card">
-                        <span class="label">Contribution</span>
-                        <ul class="detail-list">
-                            <li>Built gameplay flows that keep puzzle states fair, understandable, and finishable.</li>
-                            <li>Refined interaction feedback and UI behavior for short, repeatable mobile sessions.</li>
-                            <li>Supported retention features such as daily play loops without overwhelming the core rules.</li>
-                        </ul>
-                    </div>
-                    <div class="detail-grid">
-                        <div class="section-card">
-                            <span class="label">Toolset</span>
-                            <div class="tags">
-                                <span class="tag">Unity</span>
-                                <span class="tag">C#</span>
-                                <span class="tag">Mobile UX</span>
-                                <span class="tag">Optimization</span>
-                            </div>
-                        </div>
-                        <div class="section-card">
-                            <span class="label">Release focus</span>
-                            <p>Keep the player-facing experience simple while the underlying logic stays dependable and easy to extend.</p>
-                        </div>
-                        <div class="section-card">
-                            <span class="label">Project link</span>
-                            <p>The public release is available on the App Store.</p>
-                            <div class="button-row">
-                                <a class="button primary" href="https://apps.apple.com/tr/app/colorful-words-reveal-puzzle/id6761399233" target="_blank" rel="noopener noreferrer">Open App Store</a>
-                            </div>
-                        </div>
-                        <div class="section-card">
-                            <span class="label">Visual reference</span>
-                            <p>The artwork below is used as the project visual throughout the homepage to keep the presentation consistent.</p>
-                            <div class="showcase-screen">
-                                <img src="/assets/colorful-words-cover.svg" data-featured-art alt="Colorful Words project artwork" loading="lazy" />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </article>
-        </section>
-
-        <section id="experience" class="reveal" aria-labelledby="experience-title">
-            <div class="section-header">
-                <div>
-                    <h2 id="experience-title" class="section-title">Experience</h2>
-                    <p class="section-lead">A compact view of the teams and projects that shaped how I ship work.</p>
-                </div>
-            </div>
-            <div class="article-grid">
-                <article class="article-card">
-                    <span class="label">Wixot</span>
-                    <h3>Mobile puzzle releases</h3>
-                    <p>I worked on casual and puzzle-focused mobile titles, contributing to gameplay implementation and player-facing polish.</p>
-                    <ul class="detail-list">
-                        <li><a class="link-inline" href="https://apps.apple.com/tr/app/word-solitaire-connections/id6755479591" target="_blank" rel="noopener noreferrer">Word Solitaire Connections</a></li>
-                        <li><a class="link-inline" href="https://apps.apple.com/tr/app/kelimix/id6747683712" target="_blank" rel="noopener noreferrer">Kelimix</a></li>
-                        <li><a class="link-inline" href="https://apps.apple.com/tr/app/crossword-colorful/id6744316896" target="_blank" rel="noopener noreferrer">Crossword Colorful</a></li>
-                        <li><a class="link-inline" href="https://apps.apple.com/tr/app/robin-brain-training/id6502344994" target="_blank" rel="noopener noreferrer">Robin Brain Training</a></li>
-                        <li><a class="link-inline" href="https://play.google.com/store/apps/details?id=com.wixot.wordsearch&amp;hl=en" target="_blank" rel="noopener noreferrer">Wixot Word Search</a></li>
-                    </ul>
-                </article>
-                <article class="article-card">
-                    <span class="label">STCPay</span>
-                    <h3>QA in a high-growth product environment</h3>
-                    <p>I supported product quality during a rapid growth period, strengthening my approach to testing, stability, and release confidence.</p>
-                </article>
-                <article class="article-card">
-                    <span class="label">Radmule Labs</span>
-                    <h3>Project reference video</h3>
-                    <p>The public material for this project is currently a trailer, so it is presented here as a project reference rather than a personal profile link.</p>
-                    <div class="button-row">
-                        <a class="button secondary" href="https://www.youtube.com/watch?v=bpxCqTPN2e0" target="_blank" rel="noopener noreferrer">Open project video</a>
-                    </div>
-                </article>
-                <article class="article-card">
-                    <span class="label">Working style</span>
-                    <h3>What stays consistent</h3>
-                    <p>Readable gameplay, measured iteration, and features that are sturdy enough to survive real production constraints.</p>
-                </article>
-            </div>
-        </section>
-
-        <section id="play-lab" class="reveal" aria-labelledby="play-lab-title">
-            <div class="section-header">
-                <div>
-                    <h2 id="play-lab-title" class="section-title">Play Lab</h2>
-                    <p class="section-lead">A small interactive touch keeps the page lively without making it noisy.</p>
-                </div>
-            </div>
-            <div class="play-lab">
-                <div class="play-layout">
-                    <div>
-                        <span class="label">Mini game</span>
-                        <h3>Tic-tac-toe</h3>
-                        <p>
-                            A lightweight break built directly into the portfolio. You play as X, the site responds as O,
-                            and the rules stay intentionally simple.
-                        </p>
-                        <div class="scoreboard" aria-label="Tic-tac-toe scores">
-                            <span class="score-pill">You: <strong id="score-player">0</strong></span>
-                            <span class="score-pill">Site: <strong id="score-site">0</strong></span>
-                            <span class="score-pill">Draws: <strong id="score-draw">0</strong></span>
-                        </div>
-                    </div>
-                    <div class="ttt-panel">
-                        <p id="ttt-status" class="ttt-status" aria-live="polite">Your turn.</p>
-                        <div class="ttt-grid" role="grid" aria-label="Tic-tac-toe board">
-                            <button class="ttt-cell" type="button" data-cell="0" aria-label="Cell 1"></button>
-                            <button class="ttt-cell" type="button" data-cell="1" aria-label="Cell 2"></button>
-                            <button class="ttt-cell" type="button" data-cell="2" aria-label="Cell 3"></button>
-                            <button class="ttt-cell" type="button" data-cell="3" aria-label="Cell 4"></button>
-                            <button class="ttt-cell" type="button" data-cell="4" aria-label="Cell 5"></button>
-                            <button class="ttt-cell" type="button" data-cell="5" aria-label="Cell 6"></button>
-                            <button class="ttt-cell" type="button" data-cell="6" aria-label="Cell 7"></button>
-                            <button class="ttt-cell" type="button" data-cell="7" aria-label="Cell 8"></button>
-                            <button class="ttt-cell" type="button" data-cell="8" aria-label="Cell 9"></button>
-                        </div>
-                        <div class="ttt-actions button-row">
-                            <button class="button secondary" type="button" id="ttt-reset">Reset board</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="reveal" aria-labelledby="about-title">
-            <div class="section-header">
-                <div>
-                    <h2 id="about-title" class="section-title">About</h2>
-                    <p class="section-lead">I enjoy work that looks simple on the surface because the underlying decisions are doing their job.</p>
-                </div>
-            </div>
-            <div class="panel">
-                <p>
-                    My process usually starts with the rule set, then moves into validation, feel, and presentation.
-                    I care about whether a feature reads clearly, responds well, and remains maintainable after the first version ships.
-                </p>
-            </div>
-        </section>
-
-        <section id="contact" class="reveal" aria-labelledby="contact-title">
-            <div class="section-header">
-                <div>
-                    <h2 id="contact-title" class="section-title">Contact</h2>
-                    <p class="section-lead">Open to game development, puzzle design, and mobile production conversations.</p>
-                </div>
-            </div>
-            <div class="contact-grid">
-                <article class="contact-card">
-                    <span class="label">Email</span>
-                    <h3>alpalkim@gmail.com</h3>
-                    <p>Best for business inquiries, collaboration, and portfolio discussions.</p>
-                    <div class="button-row">
-                        <a class="button primary" href="mailto:alpalkim@gmail.com">Send email</a>
-                    </div>
-                </article>
-                <article class="contact-card">
-                    <span class="label">Professional links</span>
-                    <h3>GitHub and resume</h3>
-                    <p>Source code, portfolio updates, and a downloadable resume in one place.</p>
-                    <div class="button-row">
-                        <a class="button secondary" href="https://github.com/alpalkim" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        <a class="button secondary" href="/assets/alp-alkim-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-                        <a class="button secondary" href="/privacy-policy.html">Privacy Policy</a>
-                    </div>
-                </article>
-            </div>
-        </section>
-    </main>
-
-    <footer class="container footer">
-        <div>© <span id="year"></span> ALP ALKIM. Built for GitHub Pages.</div>
-        <div class="footer-links">
-            <a class="link-inline" href="/privacy-policy.html">Privacy Policy</a>
+        <div class="icon-wall" aria-label="Game icons">
+          <a href="https://apps.apple.com/app/id6759698077" aria-label="Box Rain"><img src="/assets/games/box-rain-icon.jpg" alt="Box Rain icon" width="128" height="128" /></a>
+          <a href="https://apps.apple.com/app/id6783478678" aria-label="Hive Fill"><img src="/assets/games/hive-fill-icon.jpg" alt="Hive Fill icon" width="128" height="128" /></a>
+          <a href="https://apps.apple.com/app/id6775306586" aria-label="Rail Path Puzzle"><img src="/assets/games/rail-path-icon.jpg" alt="Rail Path Puzzle icon" width="128" height="128" /></a>
+          <a href="https://apps.apple.com/app/id6761399233" aria-label="Colorful Words"><img src="/assets/games/colorful-words-icon.jpg" alt="Colorful Words icon" width="128" height="128" /></a>
+          <a href="https://apps.apple.com/app/id6747683712" aria-label="Kelimix"><img src="/assets/games/kelimix-icon.jpg" alt="Kelimix icon" width="128" height="128" /></a>
+          <a href="https://apps.apple.com/app/id6744316896" aria-label="Crossword Colorful"><img src="/assets/games/crossword-colorful-icon.jpg" alt="Crossword Colorful icon" width="128" height="128" /></a>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-        (function () {
-            const grid = document.getElementById("games-grid");
-            const year = document.getElementById("year");
-            const navToggle = document.querySelector(".nav-toggle");
-            const navLinks = document.getElementById("main-nav");
-            const REVEAL_THRESHOLD = 0.18;
-            const SITE_MOVE_DELAY = 220;
-            const mobileMediaQuery = window.matchMedia("(max-width: 768px)");
-            const tttCells = Array.from(document.querySelectorAll(".ttt-cell"));
-            const tttStatus = document.getElementById("ttt-status");
-            const tttReset = document.getElementById("ttt-reset");
-            const scorePlayer = document.getElementById("score-player");
-            const scoreSite = document.getElementById("score-site");
-            const scoreDraw = document.getElementById("score-draw");
-            const winningLines = [
-                [0, 1, 2], [3, 4, 5], [6, 7, 8],
-                [0, 3, 6], [1, 4, 7], [2, 5, 8],
-                [0, 4, 8], [2, 4, 6]
-            ];
+    <section id="games">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="kicker">Independent releases</p>
+            <h2>Games I designed, built and shipped</h2>
+          </div>
+          <p class="sub">Released on the App Store under my own name. I handle everything from the rules and level content to ads, analytics and release.</p>
+        </div>
 
-            let board = Array(9).fill("");
-            let siteThinking = false;
-            const scores = { player: 0, site: 0, draw: 0 };
+        <article class="featured reveal">
+          <div class="media"><img src="/assets/games/box-rain-shot.jpg" alt="Box Rain gameplay: a character pushes crates in a warehouse while a crane drops more from above" width="460" height="212" loading="lazy" /></div>
+          <div class="body">
+            <div class="app-row">
+              <img src="/assets/games/box-rain-icon.jpg" alt="" width="56" height="56" />
+              <div><h3>Box Rain: Crate Puzzle</h3><small>iOS · 2026</small></div>
+            </div>
+            <p>An arcade puzzle where cranes drop crates into your warehouse. Run, jump and push them into place to clear lines before the depot fills up.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Arcade puzzle</li><li>AdMob</li><li>Firebase</li></ul>
+            <a class="store" href="https://apps.apple.com/app/id6759698077">View on the App Store →</a>
+          </div>
+        </article>
 
-            year.textContent = new Date().getFullYear();
+        <div class="grid">
+          <article class="card reveal">
+            <div class="app-row"><img src="/assets/games/hive-fill-icon.jpg" alt="" width="64" height="64" /><div><h3>Hive Fill</h3><small>iOS · 2026</small></div></div>
+            <p>A sliding puzzle on a hex board: swipe the mover until it stops and fill every open cell.</p>
+            <ul class="tags"><li>Hex grid</li><li>Level design</li></ul>
+            <a class="store" href="https://apps.apple.com/app/id6783478678">App Store →</a>
+          </article>
+          <article class="card reveal">
+            <div class="app-row"><img src="/assets/games/rail-path-icon.jpg" alt="" width="64" height="64" /><div><h3>Rail Path Puzzle</h3><small>iOS · 2026</small></div></div>
+            <p>A relaxing logic game about connecting complete railway routes to every destination.</p>
+            <ul class="tags"><li>Path logic</li><li>Content generation</li></ul>
+            <a class="store" href="https://apps.apple.com/app/id6775306586">App Store →</a>
+          </article>
+          <article class="card reveal">
+            <div class="app-row"><img src="/assets/games/colorful-words-icon.jpg" alt="" width="64" height="64" /><div><h3>Colorful Words</h3><small>iOS · 2026</small></div></div>
+            <p>A word puzzle where players find hidden words from color clues and emoji hints, with a daily challenge loop.</p>
+            <ul class="tags"><li>Word puzzle</li><li>Daily loop</li></ul>
+            <a class="store" href="https://apps.apple.com/app/id6761399233">App Store →</a>
+          </article>
+        </div>
 
-            const linkLabels = {
-                play: "App Store",
-                github: "GitHub",
-                itch: "itch.io",
-                steam: "Steam"
-            };
+        <p class="studio-note reveal">Studio work at Wixot</p>
+        <div class="grid">
+          <article class="card reveal">
+            <div class="app-row"><img src="/assets/games/word-solitaire-icon.jpg" alt="" width="64" height="64" /><div><h3>Word Solitaire Connections</h3><small>iOS · 2025</small></div></div>
+            <p>Solitaire-style word game built around retention and progression systems.</p>
+            <a class="store" href="https://apps.apple.com/app/id6755479591">App Store →</a>
+          </article>
+          <article class="card reveal">
+            <div class="app-row"><img src="/assets/games/kelimix-icon.jpg" alt="" width="64" height="64" /><div><h3>Kelimix</h3><small>iOS · 2025</small></div></div>
+            <p>Turkish word game with live content and competitive matches against real opponents.</p>
+            <a class="store" href="https://apps.apple.com/app/id6747683712">App Store →</a>
+          </article>
+          <article class="card reveal">
+            <div class="app-row"><img src="/assets/games/crossword-colorful-icon.jpg" alt="" width="64" height="64" /><div><h3>Crossword Colorful</h3><small>iOS · 2025</small></div></div>
+            <p>Classic crosswords with a color-coded twist for short mobile sessions.</p>
+            <a class="store" href="https://apps.apple.com/app/id6744316896">App Store →</a>
+          </article>
+          <article class="card reveal">
+            <div class="app-row"><img src="/assets/games/robin-icon.jpg" alt="" width="64" height="64" /><div><h3>Robin: Brain Training</h3><small>iOS · 2024</small></div></div>
+            <p>A collection of brain training puzzles designed for daily engagement.</p>
+            <a class="store" href="https://apps.apple.com/app/id6502344994">App Store →</a>
+          </article>
+          <article class="card reveal">
+            <div class="app-row"><div style="width:64px;height:64px;border-radius:16px;background:#222839;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--accent-2)">WS</div><div><h3>Word Search</h3><small>Android · Live game</small></div></div>
+            <p>A live word game with a large player base, analytics and LiveOps.</p>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.wixot.wordsearch&amp;hl=en">Google Play →</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            function safeUrl(value) {
-                if (!value || value === "#") return "";
-                const trimmed = String(value).trim();
-                return /^https?:\/\//i.test(trimmed) || trimmed.startsWith("/") ? trimmed : "";
-            }
+    <section id="experience">
+      <div class="wrap exp">
+        <div class="reveal">
+          <p class="kicker">Experience</p>
+          <h2 style="margin-bottom:32px">Where I've shipped</h2>
+          <ol class="timeline">
+            <li>
+              <h3>Independent</h3>
+              <p class="role">Game developer &amp; publisher</p>
+              <p>Designing, building and publishing my own puzzle games on iOS, including monetization, analytics and privacy compliance.</p>
+            </li>
+            <li>
+              <h3>Wixot</h3>
+              <p class="role">Unity developer · mobile puzzle games</p>
+              <p>Gameplay implementation and player-facing polish on casual word and puzzle titles across iOS and Android.</p>
+            </li>
+            <li>
+              <h3>STCPay</h3>
+              <p class="role">Quality assurance</p>
+              <p>Testing and release confidence during a fast growth period for a fintech product.</p>
+            </li>
+            <li>
+              <h3>Radmule Labs</h3>
+              <p class="role">Game project</p>
+              <p>Worked on a game project at Radmule Labs. <a class="inline" href="https://www.youtube.com/watch?v=bpxCqTPN2e0">Watch the trailer</a>.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="reveal">
+          <p class="kicker">What I bring</p>
+          <h2 style="margin-bottom:32px">Core strengths</h2>
+          <div class="skills">
+            <div class="skill"><span class="n">01</span><h4>Puzzle systems</h4><p>Constraint-driven rules that stay fair, readable and finishable.</p></div>
+            <div class="skill"><span class="n">02</span><h4>Procedural content</h4><p>Level generation with solver-based checks, so every puzzle can be solved.</p></div>
+            <div class="skill"><span class="n">03</span><h4>Retention loops</h4><p>Daily puzzles, streaks and progression that bring players back.</p></div>
+            <div class="skill"><span class="n">04</span><h4>Mobile polish</h4><p>UI motion, feedback and performance tuned for short sessions.</p></div>
+            <div class="toolbelt">
+              <span class="label">Toolbelt</span>
+              <ul class="tags"><li>Unity</li><li>C#</li><li>iOS</li><li>Android</li><li>Firebase</li><li>AdMob</li><li>ByteBrew</li><li>UMP / GDPR consent</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            function escapeHtml(value) {
-                return String(value || "").replace(/[&<>"']/g, function (char) {
-                    return ({
-                        "&": "&amp;",
-                        "<": "&lt;",
-                        ">": "&gt;",
-                        '"': "&quot;",
-                        "'": "&#39;"
-                    })[char];
-                });
-            }
+    <section class="play" id="play">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Play</p>
+          <h2>Try a tiny puzzle</h2>
+          <p>Slide the dot until it hits a wall. Paint every open tile to clear the level. Every level here was checked by a solver before it went on the page.</p>
+          <p class="how">Use <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, or swipe on the board.</p>
+        </div>
+        <div class="board-box reveal" id="game" tabindex="0" aria-label="Sliding fill puzzle. Use arrow keys to move.">
+          <div class="board-top"><span>Level <b id="lvl">1</b>/3</span><span>Moves <b id="moves">0</b> · best <b id="par">0</b></span></div>
+          <div class="board" id="board"></div>
+          <div class="board-actions">
+            <button type="button" id="reset">Restart</button>
+            <div class="dpad">
+              <button type="button" data-d="L" aria-label="Left">←</button>
+              <button type="button" data-d="U" aria-label="Up">↑</button>
+              <button type="button" data-d="D" aria-label="Down">↓</button>
+              <button type="button" data-d="R" aria-label="Right">→</button>
+            </div>
+          </div>
+          <p class="msg" id="msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
 
-            function gameCardTemplate(game) {
-                const tech = Array.isArray(game.tech) ? game.tech : [];
-                const links = game.links && typeof game.links === "object" ? game.links : {};
-                const image = safeUrl(game.image);
+    <section class="contact" id="contact">
+      <div class="wrap reveal">
+        <p class="kicker">Contact</p>
+        <h2>Let's build something players come back to.</h2>
+        <p>Open to Unity and game development roles, puzzle design work and collaborations.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:alpalkim@gmail.com">alpalkim@gmail.com</a>
+          <a class="btn" href="https://github.com/alpalkim">GitHub</a>
+          <a class="btn" href="/assets/alp-alkim-resume.pdf">Resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                const tags = tech.map(function (item) {
-                    return '<span class="tag">' + escapeHtml(item) + '</span>';
-                }).join("");
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Alp Alkım</span>
+      <details>
+        <summary>Privacy policies</summary>
+        <ul>
+          <li><a href="/box-rain-privacy-policy.html">Box Rain</a></li>
+          <li><a href="/hive-fill-privacy-policy.html">Hive Fill</a></li>
+          <li><a href="/privacy-policy/word-reveal.html">Colorful Words</a></li>
+          <li><a href="/privacy-policy/puzzle-hero-buddies.html">Puzzle Hero Buddies</a></li>
+          <li><a href="/scoreblastprivacypolicy.html">Score Blast</a></li>
+          <li><a href="/privacy-policy.html">General</a></li>
+        </ul>
+      </details>
+    </div>
+  </footer>
 
-                const linkHtml = Object.keys(linkLabels).map(function (key) {
-                    const href = safeUrl(links[key]);
-                    if (!href) return "";
-                    const external = href.startsWith("http");
-                    const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
-                    return '<a class="button secondary" href="' + escapeHtml(href) + '"' + attrs + '>' + linkLabels[key] + '</a>';
-                }).join("");
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-                return [
-                    '<article class="card featured-card" tabindex="0">',
-                        image
-                            ? '<img class="game-image" src="' + escapeHtml(image) + '" alt="' + escapeHtml(game.title || "game") + ' artwork" loading="lazy" />'
-                            : '<div class="game-image" role="img" aria-label="Placeholder image for ' + escapeHtml(game.title || "game") + '"></div>',
-                        '<div class="card-body">',
-                            '<span class="label">Featured game</span>',
-                            '<h3>' + escapeHtml(game.title || "Untitled project") + '</h3>',
-                            '<p>' + escapeHtml(game.description || "") + '</p>',
-                            tags ? '<div class="tags">' + tags + '</div>' : '',
-                            linkHtml ? '<div class="game-links">' + linkHtml + '</div>' : '' ,
-                        '</div>',
-                    '</article>'
-                ].join("");
-            }
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-            function renderGames(games) {
-                if (!grid) return;
-                const items = Array.isArray(games) ? games : [];
-                grid.innerHTML = items.length
-                    ? items.map(gameCardTemplate).join("")
-                    : '<div class="panel"><p>Project data will appear here soon.</p></div>';
-            }
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-            function closeNav() {
-                if (!navToggle || !navLinks) return;
-                navToggle.setAttribute("aria-expanded", "false");
-                navLinks.classList.remove("is-open");
-            }
+    // Sliding fill puzzle. Levels were verified solvable with a breadth-first solver; par is the solver's minimum.
+    const LEVELS = [
+      { par: 7,  map: ['..#.', '...S', '..#.', '....'] },
+      { par: 12, map: ['.#...', '....#', '.....', '.....', '..##S'] },
+      { par: 12, map: ['.#....', '......', '...S..', '#...#.', '#...#.', '#.....'] }
+    ];
+    const DIRS = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
+    const boardEl = document.getElementById('board');
+    const msg = document.getElementById('msg');
+    let lv = 0, st;
 
-            if (navToggle && navLinks) {
-                navToggle.addEventListener("click", function () {
-                    const expanded = navToggle.getAttribute("aria-expanded") === "true";
-                    navToggle.setAttribute("aria-expanded", String(!expanded));
-                    navLinks.classList.toggle("is-open", !expanded);
-                });
-
-                navLinks.querySelectorAll("a").forEach(function (link) {
-                    link.addEventListener("click", function () {
-                        if (mobileMediaQuery.matches) closeNav();
-                    });
-                });
-
-                window.addEventListener("resize", function () {
-                    if (!mobileMediaQuery.matches) closeNav();
-                });
-            }
-
-            const revealNodes = Array.from(document.querySelectorAll(".reveal"));
-            if ("IntersectionObserver" in window) {
-                const revealObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("is-visible");
-                            revealObserver.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: REVEAL_THRESHOLD });
-
-                revealNodes.forEach(function (node) {
-                    revealObserver.observe(node);
-                });
-            } else {
-                revealNodes.forEach(function (node) {
-                    node.classList.add("is-visible");
-                });
-            }
-
-            function updateScoreboard() {
-                scorePlayer.textContent = scores.player;
-                scoreSite.textContent = scores.site;
-                scoreDraw.textContent = scores.draw;
-            }
-
-            function evaluateBoard(currentBoard) {
-                for (const line of winningLines) {
-                    const [a, b, c] = line;
-                    if (currentBoard[a] && currentBoard[a] === currentBoard[b] && currentBoard[a] === currentBoard[c]) {
-                        return { winner: currentBoard[a], line: line };
-                    }
-                }
-                if (currentBoard.every(Boolean)) return { winner: "draw", line: [] };
-                return null;
-            }
-
-            function setStatus(message) {
-                tttStatus.textContent = message;
-            }
-
-            function updateBoardUI() {
-                tttCells.forEach(function (cell, index) {
-                    const mark = board[index];
-                    cell.textContent = mark;
-                    cell.dataset.mark = mark;
-                    cell.disabled = Boolean(mark) || siteThinking || Boolean(evaluateBoard(board));
-                });
-            }
-
-            function finishRound(result) {
-                if (!result) return;
-                if (result.winner === "X") {
-                    scores.player += 1;
-                    setStatus("You win this round.");
-                } else if (result.winner === "O") {
-                    scores.site += 1;
-                    setStatus("Site wins this round.");
-                } else {
-                    scores.draw += 1;
-                    setStatus("Draw game.");
-                }
-                siteThinking = false;
-                updateScoreboard();
-                updateBoardUI();
-            }
-
-            function chooseSiteMove() {
-                const emptyIndexes = board
-                    .map(function (value, index) { return value ? null : index; })
-                    .filter(function (value) { return value !== null; });
-
-                for (const index of emptyIndexes) {
-                    const next = board.slice();
-                    next[index] = "O";
-                    if (evaluateBoard(next)?.winner === "O") return index;
-                }
-
-                for (const index of emptyIndexes) {
-                    const next = board.slice();
-                    next[index] = "X";
-                    if (evaluateBoard(next)?.winner === "X") return index;
-                }
-
-                if (emptyIndexes.includes(4)) return 4;
-
-                const corners = [0, 2, 6, 8].filter(function (index) {
-                    return emptyIndexes.includes(index);
-                });
-                if (corners.length) return corners[Math.floor(Math.random() * corners.length)];
-
-                return emptyIndexes[0];
-            }
-
-            function siteMove() {
-                const move = chooseSiteMove();
-                if (typeof move !== "number") return;
-                board[move] = "O";
-                const result = evaluateBoard(board);
-                if (result) {
-                    finishRound(result);
-                } else {
-                    siteThinking = false;
-                    setStatus("Your turn.");
-                    updateBoardUI();
-                }
-            }
-
-            function handlePlayerMove(event) {
-                const cell = event.currentTarget;
-                const index = Number(cell.dataset.cell);
-                if (board[index] || siteThinking || evaluateBoard(board)) return;
-
-                board[index] = "X";
-                const result = evaluateBoard(board);
-                if (result) {
-                    finishRound(result);
-                    return;
-                }
-
-                siteThinking = true;
-                setStatus("Site is thinking...");
-                updateBoardUI();
-                window.setTimeout(siteMove, SITE_MOVE_DELAY);
-            }
-
-            function resetBoard() {
-                board = Array(9).fill("");
-                siteThinking = false;
-                setStatus("Your turn.");
-                updateBoardUI();
-            }
-
-            tttCells.forEach(function (cell) {
-                cell.addEventListener("click", handlePlayerMove);
-            });
-
-            if (tttReset) {
-                tttReset.addEventListener("click", resetBoard);
-            }
-
-            updateScoreboard();
-            resetBoard();
-
-            fetch("/data/games.json")
-                .then(function (response) {
-                    if (!response.ok) throw new Error("Failed to load game data");
-                    return response.json();
-                })
-                .then(function (data) {
-                    renderGames(data.games);
-                })
-                .catch(function () {
-                    renderGames([
-                        {
-                            title: "Colorful Words: Reveal Puzzle",
-                            description: "A live mobile puzzle release with a focus on readable boards, smooth sessions, and dependable production support.",
-                            tech: ["Unity", "C#", "Mobile UX"],
-                            image: "/assets/colorful-words-cover.svg",
-                            links: {
-                                play: "https://apps.apple.com/tr/app/colorful-words-reveal-puzzle/id6761399233"
-                            }
-                        }
-                    ]);
-                });
-        }());
-    </script>
+    function load(i) {
+      lv = i;
+      const m = LEVELS[i].map, R = m.length, C = m[0].length;
+      st = { R, C, walls: new Set(), filled: new Set(), pos: null, moves: 0, done: false };
+      m.forEach((row, r) => [...row].forEach((ch, c) => {
+        if (ch === '#') st.walls.add(r + ',' + c);
+        if (ch === 'S') { st.pos = [r, c]; st.filled.add(r + ',' + c); }
+      }));
+      st.open = R * C - st.walls.size;
+      boardEl.style.gridTemplateColumns = `repeat(${C}, 1fr)`;
+      boardEl.innerHTML = '';
+      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+        const d = document.createElement('div'); d.className = 'cell'; d.dataset.k = r + ',' + c; boardEl.appendChild(d);
+      }
+      document.getElementById('lvl').textContent = i + 1;
+      document.getElementById('par').textContent = LEVELS[i].par;
+      msg.textContent = '';
+      draw();
+    }
+    function draw() {
+      boardEl.querySelectorAll('.cell').forEach(el => {
+        const k = el.dataset.k;
+        el.className = 'cell' + (st.walls.has(k) ? ' wall' : st.filled.has(k) ? ' filled' : '') + (k === st.pos.join(',') ? ' player' : '');
+      });
+      document.getElementById('moves').textContent = st.moves;
+    }
+    function move(d) {
+      if (st.done) return;
+      const [dr, dc] = DIRS[d]; let [r, c] = st.pos, moved = false;
+      while (true) {
+        const nr = r + dr, nc = c + dc;
+        if (nr < 0 || nc < 0 || nr >= st.R || nc >= st.C || st.walls.has(nr + ',' + nc)) break;
+        r = nr; c = nc; moved = true; st.filled.add(r + ',' + c);
+      }
+      if (!moved) return;
+      st.pos = [r, c]; st.moves++; draw();
+      if (st.filled.size === st.open) {
+        st.done = true;
+        const par = st.moves <= LEVELS[lv].par ? ' in the minimum number of moves!' : '.';
+        if (lv < LEVELS.length - 1) { msg.textContent = 'Cleared' + par + ' Next level…'; setTimeout(() => load(lv + 1), 1100); }
+        else msg.textContent = 'All levels cleared' + par + ' Thanks for playing.';
+      }
+    }
+    const game = document.getElementById('game');
+    game.addEventListener('keydown', e => {
+      const k = { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R', w: 'U', s: 'D', a: 'L', d: 'R', W: 'U', S: 'D', A: 'L', D: 'R' }[e.key];
+      if (k) { e.preventDefault(); move(k); }
+      if (e.key === 'r' || e.key === 'R') load(lv);
+    });
+    game.addEventListener('pointerdown', () => game.focus({ preventScroll: true }));
+    let sx, sy;
+    boardEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    boardEl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+      move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U'));
+    });
+    document.querySelectorAll('.dpad button').forEach(b => b.addEventListener('click', () => move(b.dataset.d)));
+    document.getElementById('reset').addEventListener('click', () => load(lv));
+    load(0);
+  </script>
 </body>
 </html>
