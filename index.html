@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alp Alkım | Unity Game Developer</title>
-  <meta name="description" content="Alp Alkım, Unity game developer building mobile puzzle games. Independent releases and studio work on iOS and Android." />
+  <meta name="description" content="Alp Alkım, senior Unity developer with 6+ years in mobile games: puzzle, word and match-3 titles on iOS and Android." />
   <meta property="og:title" content="Alp Alkım | Unity Game Developer" />
   <meta property="og:description" content="Mobile puzzle games built in Unity: independent releases and studio work." />
   <meta property="og:type" content="website" />
@@ -141,6 +141,7 @@
     .timeline li:last-child { padding-bottom: 0; }
     .timeline li::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
     .timeline h3 { font-family: var(--display); font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+    .timeline .when { font-family: var(--body); font-size: 13px; font-weight: 500; color: var(--dim); margin-left: 6px; }
     .timeline .role { color: var(--accent-2); font-size: 14px; font-weight: 500; margin: 2px 0 8px; }
     .timeline p { color: var(--muted); margin: 0; font-size: 15px; }
     .timeline a.inline { color: var(--text); border-bottom: 1px solid var(--line); }
@@ -178,6 +179,37 @@
     @media (hover: none) { .dpad { display: flex; } }
     .msg { min-height: 1.6em; font-size: 14px; color: var(--accent-2); margin-top: 10px; text-align: center; }
 
+
+    /* Off the clock */
+    .interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .interests { grid-template-columns: 1fr; } }
+    .interest { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); padding: 28px; min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .interest h3 { font-family: var(--display); font-size: 22px; margin: 0 0 6px; letter-spacing: -0.01em; position: relative; }
+    .interest p { color: var(--muted); font-size: 15px; margin: 0; position: relative; }
+    .interest .art { position: absolute; inset: 0; pointer-events: none; }
+    .interest.sky { background: radial-gradient(120% 90% at 80% 0%, #24305a 0%, var(--card) 65%); }
+    .interest.sky .art i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: twinkle 3s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .2; } }
+    .interest.chess .art { background-image: conic-gradient(#20253a 25%, transparent 0 50%, #20253a 0 75%, transparent 0); background-size: 44px 44px; opacity: .7; mask-image: linear-gradient(180deg, #000, transparent 70%); }
+    .interest.chess .piece { position: absolute; top: 18px; right: 22px; font-size: 64px; line-height: 1; color: var(--accent); }
+    .interest.draw .art svg { position: absolute; top: 18px; right: 18px; width: 130px; height: 95px; }
+    .interest.draw .art path { fill: none; stroke: var(--accent-2); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: sketch 4s ease-in-out infinite alternate; }
+    @keyframes sketch { to { stroke-dashoffset: 0; } }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+    .gallery figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+    .gallery img, .gallery video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .gallery figcaption { padding: 12px 14px; font-size: 14px; }
+    .gallery figcaption small { display: block; color: var(--dim); font-size: 13px; }
+
+    .fact { margin-top: 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 24px 28px; border-radius: var(--radius); border: 1px dashed #39405a; background: linear-gradient(90deg, rgba(255,181,71,.07), transparent 60%); }
+    .fact .badge { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--bg-2); border: 1px solid var(--line); }
+    .fact .label { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+    .fact p { margin: 4px 0 0; font-size: 17px; }
+    .fact button { font: inherit; font-size: 14px; font-weight: 600; color: var(--text); background: transparent; border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
+    .fact button:hover { background: var(--bg-2); }
+    @media (max-width: 640px) { .fact { grid-template-columns: auto 1fr; } .fact button { grid-column: 1 / -1; justify-self: start; } }
+
     /* Contact */
     .contact { text-align: center; }
     .contact h2 { font-size: clamp(34px, 5vw, 56px); max-width: 760px; margin: 0 auto 20px; }
@@ -196,6 +228,7 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .card, .btn, .icon-wall a, .cell { transition: none; }
+      .interest .art i, .interest .art path { animation: none; stroke-dashoffset: 0; }
     }
   </style>
 </head>
@@ -209,11 +242,12 @@
         <ul>
           <li><a href="#games">Games</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#offclock">Off the clock</a></li>
           <li><a href="#play">Play</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <a class="cta" href="/assets/alp-alkim-resume.pdf">Resume</a>
+      <a class="cta" href="#contact">Get in touch</a>
     </div>
   </header>
 
@@ -223,15 +257,15 @@
         <div>
           <span class="eyebrow"><span class="dot"></span>Open to game development roles</span>
           <h1>I build mobile <span class="hl">puzzle games</span> in Unity.</h1>
-          <p class="lede">Unity game developer focused on puzzle logic, solver-checked content and mobile UX. I ship my own games on the App Store and have built word and puzzle titles at Wixot.</p>
+          <p class="lede">Senior Unity developer with 6+ years in mobile games. I build gameplay systems, level generators and solvers for puzzle, word and match-3 games, and I ship my own titles on the App Store.</p>
           <div class="btns">
             <a class="btn primary" href="#games">See my games</a>
-            <a class="btn" href="/assets/alp-alkim-resume.pdf">Download resume</a>
+            <a class="btn" href="#experience">Experience</a>
           </div>
           <div class="stats">
-            <div class="stat"><b>9</b><span>shipped titles</span></div>
-            <div class="stat"><b>4</b><span>independent releases</span></div>
-            <div class="stat"><b>iOS · Android</b><span>Unity · C#</span></div>
+            <div class="stat"><b>6+</b><span>years in games</span></div>
+            <div class="stat"><b>5M+</b><span>downloads on Word Search</span></div>
+            <div class="stat"><b>4</b><span>indie releases</span></div>
           </div>
         </div>
         <div class="icon-wall" aria-label="Game icons">
@@ -289,7 +323,7 @@
           </article>
         </div>
 
-        <p class="studio-note reveal">Studio work at Wixot</p>
+        <p class="studio-note reveal">Studio work</p>
         <div class="grid">
           <article class="card reveal">
             <div class="app-row"><img src="/assets/games/word-solitaire-icon.jpg" alt="" width="64" height="64" /><div><h3>Word Solitaire Connections</h3><small>iOS · 2025</small></div></div>
@@ -313,7 +347,7 @@
           </article>
           <article class="card reveal">
             <div class="app-row"><div style="width:64px;height:64px;border-radius:16px;background:#222839;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--accent-2)">WS</div><div><h3>Word Search</h3><small>Android · Live game</small></div></div>
-            <p>A live word game with a large player base, analytics and LiveOps.</p>
+            <p>A live word game with 5M+ downloads, run with analytics, A/B tests and LiveOps.</p>
             <a class="store" href="https://play.google.com/store/apps/details?id=com.wixot.wordsearch&amp;hl=en">Google Play →</a>
           </article>
         </div>
@@ -324,27 +358,42 @@
       <div class="wrap exp">
         <div class="reveal">
           <p class="kicker">Experience</p>
-          <h2 style="margin-bottom:32px">Where I've shipped</h2>
+          <h2 style="margin-bottom:32px">Where I've worked</h2>
           <ol class="timeline">
             <li>
-              <h3>Independent</h3>
-              <p class="role">Game developer &amp; publisher</p>
-              <p>Designing, building and publishing my own puzzle games on iOS, including monetization, analytics and privacy compliance.</p>
+              <h3>Wery Games <span class="when">2025 – now</span></h3>
+              <p class="role">Senior Game Developer</p>
+              <p>Mobile game features in Unity, from technical planning to release, plus SDK and platform integrations on iOS and Android.</p>
             </li>
             <li>
-              <h3>Wixot</h3>
-              <p class="role">Unity developer · mobile puzzle games</p>
-              <p>Gameplay implementation and player-facing polish on casual word and puzzle titles across iOS and Android.</p>
+              <h3>Independent <span class="when">Side projects</span></h3>
+              <p class="role">Developer &amp; publisher</p>
+              <p>Puzzle games I design, build and publish myself, including ads, analytics and privacy compliance.</p>
             </li>
             <li>
-              <h3>STCPay</h3>
-              <p class="role">Quality assurance</p>
-              <p>Testing and release confidence during a fast growth period for a fintech product.</p>
+              <h3>Wixot <span class="when">2023 – 2025</span></h3>
+              <p class="role">Senior Game Developer</p>
+              <p>Commercial puzzle and word games: grid mechanics, level generators, solvers, Remote Config and A/B tested features.</p>
             </li>
             <li>
-              <h3>Radmule Labs</h3>
-              <p class="role">Game project</p>
-              <p>Worked on a game project at Radmule Labs. <a class="inline" href="https://www.youtube.com/watch?v=bpxCqTPN2e0">Watch the trailer</a>.</p>
+              <h3>LostCtrl <span class="when">2022 – 2023</span></h3>
+              <p class="role">Lead Game Developer</p>
+              <p>Led technical delivery on two match-3 projects, owning gameplay and meta systems.</p>
+            </li>
+            <li>
+              <h3>BWATech <span class="when">2020 – 2021</span></h3>
+              <p class="role">QA Lead / Business Analyst</p>
+              <p>Test planning, release verification and requirements work with product teams.</p>
+            </li>
+            <li>
+              <h3>STC Pay <span class="when">2018 – 2020</span></h3>
+              <p class="role">QA Engineer</p>
+              <p>Testing payment workflows with a focus on correctness and edge cases.</p>
+            </li>
+            <li>
+              <h3>Radmule Labs <span class="when">2017 – 2018</span></h3>
+              <p class="role">Game Developer / Economy Designer</p>
+              <p>Unity gameplay, progression and reward economy. <a class="inline" href="https://www.youtube.com/watch?v=bpxCqTPN2e0">Watch the trailer</a>.</p>
             </li>
           </ol>
         </div>
@@ -355,13 +404,49 @@
             <div class="skill"><span class="n">01</span><h4>Puzzle systems</h4><p>Constraint-driven rules that stay fair, readable and finishable.</p></div>
             <div class="skill"><span class="n">02</span><h4>Procedural content</h4><p>Level generation with solver-based checks, so every puzzle can be solved.</p></div>
             <div class="skill"><span class="n">03</span><h4>Retention loops</h4><p>Daily puzzles, streaks and progression that bring players back.</p></div>
-            <div class="skill"><span class="n">04</span><h4>Mobile polish</h4><p>UI motion, feedback and performance tuned for short sessions.</p></div>
+            <div class="skill"><span class="n">04</span><h4>LiveOps &amp; F2P</h4><p>Remote Config, A/B tests, economy and monetisation for live games.</p></div>
             <div class="toolbelt">
               <span class="label">Toolbelt</span>
-              <ul class="tags"><li>Unity</li><li>C#</li><li>iOS</li><li>Android</li><li>Firebase</li><li>AdMob</li><li>ByteBrew</li><li>UMP / GDPR consent</li></ul>
+              <ul class="tags"><li>Unity</li><li>C#</li><li>iOS</li><li>Android</li><li>Git</li><li>Firebase</li><li>Remote Config</li><li>A/B testing</li><li>Xcode</li><li>AdMob</li><li>Profiling</li></ul>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="offclock">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="kicker">Off the clock</p>
+            <h2>Stars, chess and sketchbooks</h2>
+          </div>
+          <p class="sub">The same curiosity that drives my puzzle work shows up away from the editor too.</p>
+        </div>
+        <div class="interests">
+          <article class="interest sky reveal">
+            <div class="art" id="stars" aria-hidden="true"></div>
+            <h3>Astronomy</h3>
+            <p>Clear nights, star charts and the planets. The scale of the sky never stops being surprising.</p>
+          </article>
+          <article class="interest chess reveal">
+            <div class="art" aria-hidden="true"></div>
+            <span class="piece" aria-hidden="true">♞</span>
+            <h3>Chess</h3>
+            <p>A favourite puzzle with perfect information and no luck. Endgames and tactics are my kind of level design.</p>
+          </article>
+          <article class="interest draw reveal">
+            <div class="art" aria-hidden="true"><svg viewBox="0 0 150 110"><path d="M10 90 C 30 20, 60 20, 70 60 S 110 100, 140 30" /><path d="M20 100 Q 75 70 130 100" /></svg></div>
+            <h3>Drawing &amp; animation</h3>
+            <p>Hobby drawings and short animations, made for fun and to sharpen my eye for motion and feel.</p>
+          </article>
+        </div>
+        <div class="gallery" id="gallery" hidden></div>
+        <aside class="fact reveal" aria-live="polite">
+          <span class="badge" id="fact-icon" aria-hidden="true">✦</span>
+          <div><span class="label">Did you know? · <span id="fact-topic"></span></span><p id="fact-text"></p></div>
+          <button type="button" id="fact-next">Another fact</button>
+        </aside>
       </div>
     </section>
 
@@ -394,12 +479,11 @@
       <div class="wrap reveal">
         <p class="kicker">Contact</p>
         <h2>Let's build something players come back to.</h2>
-        <p>Open to Unity and game development roles, puzzle design work and collaborations.</p>
+        <p>Open to senior Unity roles, puzzle and gameplay systems work, and collaborations.</p>
         <div class="btns">
           <a class="btn primary" href="mailto:alpalkim@gmail.com">alpalkim@gmail.com</a>
           <a class="btn" href="https://github.com/alpalkim">GitHub</a>
-          <a class="btn" href="/assets/alp-alkim-resume.pdf">Resume</a>
-        </div>
+                  </div>
       </div>
     </section>
   </main>
@@ -431,6 +515,76 @@
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+
+    // Stars for the astronomy card
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 40; i++) {
+      const st = document.createElement('i');
+      st.style.left = Math.random() * 100 + '%'; st.style.top = Math.random() * 45 + '%';
+      st.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+      if (Math.random() < .2) { st.style.width = st.style.height = '3px'; }
+      stars.appendChild(st);
+    }
+
+    // Art gallery: fill /data/art.json to show it. Stays hidden while empty.
+    fetch('/data/art.json').then(r => r.ok ? r.json() : []).then(items => {
+      if (!Array.isArray(items) || !items.length) return;
+      const g = document.getElementById('gallery');
+      for (const it of items) {
+        const f = document.createElement('figure');
+        const m = it.type === 'video' ? document.createElement('video') : document.createElement('img');
+        m.src = it.src;
+        if (it.type === 'video') { m.muted = true; m.loop = true; m.playsInline = true; m.autoplay = true; m.setAttribute('aria-label', it.title || 'Animation'); }
+        else { m.alt = it.title || 'Artwork'; m.loading = 'lazy'; }
+        const c = document.createElement('figcaption');
+        c.textContent = it.title || '';
+        if (it.caption) { const sm = document.createElement('small'); sm.textContent = it.caption; c.appendChild(sm); }
+        f.append(m, c); g.appendChild(f);
+      }
+      g.hidden = false;
+    }).catch(() => {});
+
+    // Did you know: one fact per day, plus a button for more.
+    const FACTS = [
+      ['Astronomy', '☾', 'Sunlight takes about 8 minutes and 20 seconds to reach Earth. You always see the Sun as it was a few minutes ago.'],
+      ['Astronomy', '☾', 'A day on Venus is longer than its year: it takes 243 Earth days to spin once but only 225 to orbit the Sun.'],
+      ['Astronomy', '☾', 'Saturn is less dense than water. In a big enough bathtub, it would float.'],
+      ['Astronomy', '☾', 'The Andromeda Galaxy is about 2.5 million light-years away, and on a dark night you can see it without a telescope.'],
+      ['Astronomy', '☾', 'Olympus Mons on Mars is about 22 km tall, roughly two and a half times the height of Everest.'],
+      ['Astronomy', '☾', 'The Moon drifts away from Earth by about 3.8 cm every year.'],
+      ['Astronomy', '☾', 'More than a million Earths would fit inside the Sun.'],
+      ['Astronomy', '☾', 'Sunsets on Mars look blue, because fine Martian dust lets blue light through near the Sun.'],
+      ['Astronomy', '☾', 'The International Space Station circles Earth about every 90 minutes, so its crew sees around 16 sunrises a day.'],
+      ['Astronomy', '☾', 'Jupiter\u2019s Great Red Spot is a storm wider than the whole Earth, and it has been raging for centuries.'],
+      ['Astronomy', '☾', 'A teaspoon of neutron star material would weigh around a billion tonnes on Earth.'],
+      ['Chess', '♞', 'Claude Shannon estimated there are at least 10^120 possible chess games, far more than the atoms in the observable universe.'],
+      ['Chess', '♞', 'In medieval chess the queen was one of the weakest pieces, moving just one square diagonally. Her modern power arrived in the late 1400s.'],
+      ['Chess', '♞', 'IBM\u2019s Deep Blue beat world champion Garry Kasparov in a six-game match in 1997.'],
+      ['Chess', '♞', 'Castling is the only move in chess where you move two of your own pieces at once.'],
+      ['Chess', '♞', 'Every chess position with seven or fewer pieces has been solved by computers in endgame tablebases.'],
+      ['Chess', '♞', 'The Mechanical Turk, a famous chess-playing machine from 1770, was a hoax: a human player was hidden inside.'],
+      ['Chess', '♞', 'A knight can visit every square of the board exactly once. This "knight\u2019s tour" was studied by Leonhard Euler.'],
+      ['Puzzles', '◆', 'The eight queens puzzle (place 8 queens so none attack each other) has 92 solutions, or 12 if you ignore rotations and reflections.'],
+      ['Puzzles', '◆', 'A Rubik\u2019s Cube has about 43 quintillion positions, and every one can be solved in 20 moves or fewer.'],
+      ['Puzzles', '◆', 'The first crossword puzzle was published by Arthur Wynne in the New York World in 1913.'],
+      ['Puzzles', '◆', 'Modern sudoku first appeared in the US in 1979 as "Number Place". It got the name sudoku later, in Japan.'],
+      ['Puzzles', '◆', 'In the classic 15-puzzle, exactly half of all starting arrangements can never be solved.'],
+      ['Puzzles', '◆', 'Minesweeper is NP-complete: checking whether a board is consistent is as hard as the toughest problems in that class.'],
+      ['Puzzles', '◆', 'The word search puzzle was invented by Norman E. Gibat in 1968.'],
+      ['Games', '▲', 'The name Tetris combines "tetra" (four, for its four-block pieces) with tennis, its creator\u2019s favourite sport.'],
+      ['Games', '▲', 'Pac-Man\u2019s name comes from "paku paku", a Japanese phrase for the sound of munching.']
+    ];
+    const dayIndex = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    let factIdx = dayIndex % FACTS.length;
+    function showFact() {
+      const [topic, icon, text] = FACTS[factIdx];
+      document.getElementById('fact-topic').textContent = topic;
+      document.getElementById('fact-icon').textContent = icon;
+      document.getElementById('fact-text').textContent = text;
+    }
+    document.getElementById('fact-next').addEventListener('click', () => { factIdx = (factIdx + 1) % FACTS.length; showFact(); });
+    showFact();
 
     // Sliding fill puzzle. Levels were verified solvable with a breadth-first solver; par is the solver's minimum.
     const LEVELS = [
